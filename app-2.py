@@ -25,6 +25,8 @@ uploaded_file = st.sidebar.file_uploader(
 def load_workbook(file):
     """Read the Assessment worksheet and standardize known column names."""
     df = pd.read_excel(file, sheet_name="Assessment", header=3)
+    st.write("Rating values being read:", df["Rating"].tolist())
+st.write("Rating data types:", df["Rating"].dtype)
     df.columns = [str(col).strip() for col in df.columns]
 
     # Accept the headings used in the course workbook as well as
