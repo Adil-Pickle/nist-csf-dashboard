@@ -290,4 +290,4 @@ with tab2:
         st.success(
             "No controls rated 0 or 1 in the selected functions. "
             "Every displayed control is rated 2 or higher."
-        )
+)
