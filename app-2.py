@@ -133,7 +133,7 @@ if assessment_df.empty:
 # ---------------------------------------------------------
 st.markdown("---")
 st.header("📝 1. Live Assessment Editor")
-)
+
 
 edited_df = st.data_editor(
     assessment_df,
