@@ -42,6 +42,12 @@ def load_workbook(file):
     }
 
     df = df.rename(columns=aliases)
+    # Remove rows that do not contain an actual subcategory ID.
+    df["Subcategory ID"] = df["Subcategory ID"].astype("string").str.strip()
+    df = df[
+        df["Subcategory ID"].notna()
+        & df["Subcategory ID"].ne("")
+    ].copy()
 
     required_columns = [
         "Function",
