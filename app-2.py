@@ -42,12 +42,18 @@ def load_workbook(file):
     }
 
     df = df.rename(columns=aliases)
-    # Remove rows that do not contain an actual subcategory ID.
+    # Keep only rows with valid NIST subcategory IDs.
     df["Subcategory ID"] = df["Subcategory ID"].astype("string").str.strip()
+
     df = df[
-        df["Subcategory ID"].notna()
-        & df["Subcategory ID"].ne("")
+            df["Subcategory ID"].str.match(
+            r"^[A-Z]{2}\.[A-Z]{2}-\d{2}$",
+            na=False
+        )
     ].copy()
+
+    st.write("Rows remaining after filtering:", len(df))
+    st.write("Subcategory IDs:", df["Subcategory ID"].tolist())
 
     required_columns = [
         "Function",
