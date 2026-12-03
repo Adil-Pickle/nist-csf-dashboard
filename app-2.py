@@ -133,9 +133,6 @@ if assessment_df.empty:
 # ---------------------------------------------------------
 st.markdown("---")
 st.header("📝 1. Live Assessment Editor")
-st.caption(
-    "Edit ratings or evidence below. Changes update the dashboard for this session. "
-    "Download the edited assessment as an Excel file or CSV when finished."
 )
 
 edited_df = st.data_editor(
@@ -294,8 +291,3 @@ with tab2:
             "No controls rated 0 or 1 in the selected functions. "
             "Every displayed control is rated 2 or higher."
         )
-
-st.caption(
-    "Note: Remediation selections are simulations for demonstration purposes. "
-    "They do not change the original Excel workbook stored in GitHub."
-)
