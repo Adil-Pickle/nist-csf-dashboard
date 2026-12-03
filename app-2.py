@@ -26,9 +26,6 @@ def load_workbook(file):
     """Read the Assessment worksheet and standardize known column names."""
     df = pd.read_excel(file, sheet_name="Assessment", header=3)
     
-    st.write("Columns being read:", df.columns.tolist())
-    st.write("First 10 rows:", df.head(10))
-    
     df.columns = [str(col).strip() for col in df.columns]
 
     # Accept the headings used in the course workbook as well as
@@ -52,8 +49,7 @@ def load_workbook(file):
         )
     ].copy()
 
-    st.write("Rows remaining after filtering:", len(df))
-    st.write("Subcategory IDs:", df["Subcategory ID"].tolist())
+   
 
     required_columns = [
         "Function",
