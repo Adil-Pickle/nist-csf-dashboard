@@ -63,8 +63,16 @@ def load_workbook(file):
         df["Subcategory Description"] = df["Subcategory ID"]
 
     # Ratings must be numeric whole numbers from 0 through 3.
+    original_ratings = df["Rating"].copy()
     df["Rating"] = pd.to_numeric(df["Rating"], errors="coerce")
+
     if df["Rating"].isna().any():
+        bad_rows = df.loc[df["Rating"].isna(), ["Subcategory ID"]].copy()
+        bad_rows["Original rating value"] = original_ratings.loc[bad_rows.index]
+
+        st.write("Total rows being read:", len(df))
+        st.write("Rows with missing or invalid ratings:", bad_rows)
+
         raise ValueError(
             "Some values in the Rating column are blank or not numeric. "
             "Enter a rating from 0 to 3 for every control."
